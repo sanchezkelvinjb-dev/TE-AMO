@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Meses Contigo ♥</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Google Fonts: Playfair Display + Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PANTALLA DE CARGA / INTRO
+  ============================================================ -->
+  <div id="loading-screen">
+    <canvas id="tunnel-canvas"></canvas>
+    <div id="loading-text">
+      <span class="loading-subtitle">Un universo creado solo para ti</span>
+      <span class="loading-title">7 Meses</span>
+      <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ESCENA PRINCIPAL
+  ============================================================ -->
+  <div id="main-scene" class="hidden">
+
+    <!-- Canvas de fondo: galaxia + corazón de partículas -->
+    <canvas id="galaxy-canvas"></canvas>
+
+    <!-- Ícono de regalo (esquina superior izquierda) -->
+    <div id="gift-icon" title="Una sorpresa se acerca...">
+      <div class="gift-pulse"></div>
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Caja regalo -->
+        <rect x="8" y="28" width="48" height="32" rx="3" fill="#0a0a0a" stroke="#fff" stroke-width="1.5"/>
+        <rect x="8" y="20" width="48" height="10" rx="2" fill="#0a0a0a" stroke="#fff" stroke-width="1.5"/>
+        <!-- Lazo vertical -->
+        <rect x="29" y="20" width="6" height="40" rx="2" fill="#fff" opacity="0.9"/>
+        <!-- Lazo horizontal -->
+        <rect x="8" y="23" width="48" height="4" rx="2" fill="#fff" opacity="0.9"/>
+        <!-- Moño izquierdo -->
+        <path d="M32 20 C28 14 16 12 18 20 C20 28 30 22 32 20Z" fill="#fff" opacity="0.85"/>
+        <!-- Moño derecho -->
+        <path d="M32 20 C36 14 48 12 46 20 C44 28 34 22 32 20Z" fill="#fff" opacity="0.85"/>
+      </svg>
+      <div class="gift-tooltip">En unos días, las sorpresas te serán dadas…</div>
+    </div>
+
+    <!-- Botón de música -->
+    <button id="music-btn" aria-label="Activar música">
+      <span class="music-icon music-on">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v10.55A4 4 0 1 0 11 17V7h4V3H9z"/></svg>
+      </span>
+      <span class="music-icon music-off hidden">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v10.55A4 4 0 1 0 11 17V7h4V3H9zM4.27 3 3 4.27l16.73 16.73L21 19.73 4.27 3z"/></svg>
+      </span>
+    </button>
+
+    <!-- Título central -->
+    <div id="title-area">
+      <p class="title-sub cinzel">Para ella, para siempre</p>
+      <h1 class="title-main">7 Meses<br/><em>de Amor</em></h1>
+      <p class="title-hint">✦ Explora nuestros mundos ✦</p>
+    </div>
+
+    <!-- Planetas / Mundos orbitales -->
+    <div id="worlds-container">
+      <!-- Mundo 1 -->
+      <div class="world" id="world-1" data-world="1"
+           style="--orbit-radius:520px;--orbit-speed:28s;--orbit-start:0deg;--size:90px;">
+        <div class="world-inner">
+          <img src="assets/images/mundo1.jpg" alt="Mundo 1" loading="lazy"/>
+          <div class="world-glow"></div>
+          <span class="world-label">Nuestro Inicio</span>
+        </div>
+      </div>
+      <!-- Mundo 2 -->
+      <div class="world" id="world-2" data-world="2"
+           style="--orbit-radius:580px;--orbit-speed:38s;--orbit-start:72deg;--size:80px;">
+        <div class="world-inner">
+          <img src="assets/images/mundo2.jpg" alt="Mundo 2" loading="lazy"/>
+          <div class="world-glow"></div>
+          <span class="world-label">Mi Universo</span>
+        </div>
+      </div>
+      <!-- Mundo 3 -->
+      <div class="world" id="world-3" data-world="3"
+           style="--orbit-radius:640px;--orbit-speed:50s;--orbit-start:144deg;--size:85px;">
+        <div class="world-inner">
+          <img src="assets/images/mundo3.jpg" alt="Mundo 3" loading="lazy"/>
+          <div class="world-glow"></div>
+          <span class="world-label">Momentos</span>
+        </div>
+      </div>
+      <!-- Mundo 4 -->
+      <div class="world" id="world-4" data-world="4"
+           style="--orbit-radius:550px;--orbit-speed:44s;--orbit-start:216deg;--size:78px;">
+        <div class="world-inner">
+          <img src="assets/images/mundo4.jpg" alt="Mundo 4" loading="lazy"/>
+          <div class="world-glow"></div>
+          <span class="world-label">Mi Todo</span>
+        </div>
+      </div>
+      <!-- Mundo 5 -->
+      <div class="world" id="world-5" data-world="5"
+           style="--orbit-radius:610px;--orbit-speed:34s;--orbit-start:288deg;--size:88px;">
+        <div class="world-inner">
+          <img src="assets/images/mundo5.jpg" alt="Mundo 5" loading="lazy"/>
+          <div class="world-glow"></div>
+          <span class="world-label">Para Siempre</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-scene -->
+
+  <!-- ============================================================
+       PANEL DE MENSAJE (carta de amor)
+  ============================================================ -->
+  <div id="message-panel" class="hidden">
+    <canvas id="msg-stars-canvas"></canvas>
+
+    <div id="message-content">
+
+      <!-- Mensaje 1 -->
+      <div class="message-card hidden" id="msg-1">
+        <div class="msg-deco">✦</div>
+        <h2 class="msg-title cinzel">Nuestro Inicio</h2>
+        <div class="msg-divider"></div>
+        <div class="msg-body">
+          <p>Amor mío,</p>
+          <p>Recuerdo el instante exacto en que tu presencia cambió todo. No fue un momento grandioso ni ensayado; fue algo mucho más sutil y poderoso: fue la primera vez que tus ojos me miraron y sentí que el mundo dejaba de girar para darme permiso de quedarme quieto, absorto, completamente perdido en ti.</p>
+          <p>Nunca imaginé que en el lugar y el momento más inesperado encontraría a la persona que haría que cada día tuviera un sabor completamente distinto. Que una sonrisa tuya pudiera convertirse en mi razón favorita para despertar. Que tu voz fuera capaz de callar todo el ruido del universo con solo pronunciar mi nombre.</p>
+          <p>Desde aquel primer instante, algo en mí supo que eras diferente. No diferente como lo es algo raro o extraño (aunque ambos somos extraños y amo eso muejejejej) , sino diferente como lo es la luz cuando aparece después de una larga noche. Diferente porque contigo todo se siente todo tan bien, tan bello, te amo tanto muchacha.</p>
+          <p>Gracias por quedarte.</p>
+          <p class="msg-firma">— Tuyo, siempre ✦</p>
+        </div>
+      </div>
+
+      <!-- Mensaje 2 -->
+      <div class="message-card hidden" id="msg-2">
+        <div class="msg-deco">✦</div>
+        <h2 class="msg-title cinzel">Mi Universo</h2>
+        <div class="msg-divider"></div>
+        <div class="msg-body">
+          <p>Mi amor,</p>
+          <p>Dicen que el universo es infinito, que hay estrellas que aún no han sido nombradas, galaxias que ningún ojo humano ha visto. Y sin embargo, todo ese infinito me parece pequeño comparado con lo que siento cuando estoy contigo.</p>
+          <p>Tú eres mi universo particular. El que existe dentro de mí cuando pronuncio tu nombre en voz baja, cuando cierro los ojos y tu imagen aparece sola sin que la invite. Eres la constelación que siempre encuentro cuando levanto la mirada, sin importar cuán oscura esté la noche.</p>
+          <p>Me has enseñado que el amor no es solo una emoción: es una forma de ver el mundo. Desde que te tengo, veo más colores en el cielo, siento más profundidad en la música, entiendo mejor la belleza escondida en lo cotidiano. Tú me has dado ojos nuevos.</p>
+          <p>Si pudiera elegir una sola cosa en toda la existencia, te elegiría a ti. Sin dudarlo. Siempre a ti.</p>
+          <p class="msg-firma">— Para ti, todo el cielo ✦</p>
+        </div>
+      </div>
+
+      <!-- Mensaje 3 -->
+      <div class="message-card hidden" id="msg-3">
+        <div class="msg-deco">✦</div>
+        <h2 class="msg-title cinzel">Momentos</h2>
+        <div class="msg-divider"></div>
+        <div class="msg-body">
+          <p>Mi vida,</p>
+          <p>Hay momentos que se graban en el alma donde el tiempo no llega. Contigo tengo una colección entera de esos momentos. Momentos que cuando los recuerdo me hacen sonreír sin que me lo pidan.</p>
+          <p>Tu risa inesperada en el momento menos pensado. El calor de tu mano encontrando la mía. La forma en que me miras cuando crees que no me doy cuenta. </p>
+          <p>Cada instante contigo es un pequeño regalo que recibo con el corazón completo. Cada abrazo tuyo tiene la capacidad de hacer que todo lo que pesa en el mundo se vuelva ligero. Eres la persona con quien quiero vivir todos los momentos: los brillantes y los ordinarios, los felices y los difíciles.</p>
+          <p>Porque contigo, incluso los días más simples se convierten en algo que vale la pena recordar. Contigo, todo tiene significado.</p>
+          <p class="msg-firma">— Guardando cada momento contigo ✦</p>
+        </div>
+      </div>
+
+      <!-- Mensaje 4 -->
+      <div class="message-card hidden" id="msg-4">
+        <div class="msg-deco">✦</div>
+        <h2 class="msg-title cinzel">Mi Todo</h2>
+        <div class="msg-divider"></div>
+        <div class="msg-body">
+          <p>Mi todo,</p>
+          <p>Quisiera que supieras lo que realmente significa para mí tenerte en mi vida. No solo como compañera, no solo como amor: sino como la persona que me hace sentir que soy la versión más completa de mí mismo. Contigo no necesito fingir ni esconder nada. Contigo puedo ser exactamente quien soy.</p>
+          <p>Me has dado algo que pocas personas en la vida reciben: la sensación de ser visto de verdad. No la versión pulida ni la que muestra el mundo, sino la real, la imperfecta, la que a veces se equivoca. Y a esa versión la has querido con tanto esmero que me encanta, me encanta sentirme amado por ti.</p>
+          <p>Eres el hogar que llevo dentro. Cuandpienso en ti, algo se asienta en mi pecho. Una calma, una certeza. Tu sola sonrisa convierte cualquier día difícil en algo extraordinario.</p>
+          <p>Gracias por ser todo lo que eres. Gracias por darme todo este amor, gracias por todo mi amor, te amooooooooooooooooo....</p>
+          <p class="msg-firma">— El tuyo, completamente ✦</p>
+        </div>
+      </div>
+
+      <!-- Mensaje 5 -->
+      <div class="message-card hidden" id="msg-5">
+        <div class="msg-deco">✦</div>
+        <h2 class="msg-title cinzel">Para Siempre</h2>
+        <div class="msg-divider"></div>
+        <div class="msg-body">
+          <p>Mi amor eterno,</p>
+          <h1>Contigo, para siempre</h1>
+
+<p>Te amo con una certeza que no necesita explicación ni motivo. Te amo porque eres tú, porque en ti encontré un amor que no duda, que no se esconde, que simplemente es.</p>
+
+<p>Eres mi lugar seguro, mi pensamiento constante, mi paz en medio de todo. No hay distancia, tiempo ni circunstancia que cambie lo que siento por ti, porque lo que tenemos no depende de nada más que de nosotros.</p>
+
+<p>Quiero una vida contigo. No como un deseo pasajero, sino como una decisión firme que nace del corazón. Quiero tus días buenos y también los difíciles, quiero estar en cada parte de tu historia como tú estás en la mía.</p>
+
+<p>No imagino un futuro donde no estés, porque en todos mis futuros siempre estás tú. Eres mi amor, mi elección y mi verdad más bonita.</p>
+
+<p>Y si tuviera que resumirlo en una sola cosa, sería esta: te amo hoy y cada dia te amare con mas fuerza.</p>
+          <p class="msg-firma">— Siempre tuyo, para siempre ✦</p>
+        </div>
+      </div>
+
+      <!-- Botón volver -->
+      <button id="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Volver a nuestro universo
+      </button>
+
+    </div><!-- /message-content -->
+  </div><!-- /message-panel -->
+
+  <!-- Audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music/musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
